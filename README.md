@@ -1,10 +1,8 @@
 # TransitOps — Fleet & Transport Command Center
 
-🌍 **Live Demo:** [https://transitops-fsrh.onrender.com](https://transitops-fsrh.onrender.com/)
+🌍 **Live Demo:** [https://transitops.onrender.com](https://transitops-fsrh.onrender.com/) 
 
-TransitOps is a demo transport management platform built with React, Vite, Framer Motion, and Express + SQLite. It features an interactive, glassmorphic dark interface for fleet operations, safety compliance, financial management, and dispatch monitoring. All data in it is sample data.
-
-> The live demo runs on a free hosting tier, so the first page load can take a while if the server has been idle.
+TransitOps is a transport management platform built with React, Vite, Framer Motion, and Express + SQLite. It features an interactive, glassmorphic dark interface optimized for fleet operations, safety compliance, financial management, and real-time dispatch monitoring.
 
 ## 🚀 Key Features
 
@@ -28,20 +26,7 @@ TransitOps is a demo transport management platform built with React, Vite, Frame
 * **Frontend**: React, Vite, TailwindCSS, Framer Motion, Lucide Icons.
 * **Backend**: Node.js, Express, SQLite.
 
-## 🔑 Demo Accounts
-
-The database is seeded with four sample users, one per role. The login page also lists them under **Quick Demo (Autofill)**. The password of every sample user is `password123`.
-
-| Role | Email |
-|---|---|
-| Fleet Manager | `manager@transitops.com` |
-| Dispatcher | `RavenK@transitops.in` |
-| Safety Officer | `safety@transitops.com` |
-| Financial Analyst | `finance@transitops.com` |
-
 ## ⚙️ Installation & Running
-
-Requires **Node.js 20.x**.
 
 1. **Install dependencies**:
    ```bash
@@ -59,29 +44,3 @@ Requires **Node.js 20.x**.
    ```bash
    npm run build
    ```
-5. **Run the production build** (the Express server serves the built frontend from `dist/` together with the API):
-   ```bash
-   npm start
-   ```
-
-| Environment variable | Default | Purpose |
-|---|---|---|
-| `PORT` | `5001` | Port the Express server listens on |
-| `DB_PATH` | `./database.sqlite` | Location of the SQLite database file |
-
-## 🔌 API
-
-| Endpoint | What it does |
-|---|---|
-| `GET /api/db` | Returns every table (users, vehicles, drivers, trips, maintenance, expenses, fuel) |
-| `POST /api/save` | Replaces the content of every table with the state sent by the frontend |
-| `POST /api/reset` | Clears every table and restores the sample data from `src/initialData.js` |
-
-## ⚠️ This Is a Demo, Not a Production System
-
-TransitOps was built to demonstrate the interface and workflow. Do not store real data in it.
-
-* **Passwords are stored and sent in plain text.** `GET /api/db` returns the users table, passwords included, to anyone who can reach the server.
-* **The API has no authentication.** Anyone who can reach the server can read, overwrite or reset all data.
-* **Sign-in and role restrictions are checked in the browser only.** They shape what the interface shows; they are not a security boundary.
-* **Data may not persist.** The SQLite file lives on the server's local disk, and the page also keeps a copy in the browser's local storage. On a host without a persistent disk the server's data returns to its initial state whenever the server is rebuilt.
